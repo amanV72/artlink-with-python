@@ -3,3 +3,11 @@ spring:
     name: post-service
   config:
     import: configserver:http://localhost:8888
+
+# Python AI Service
+ai:
+  service:
+    base-url: http://localhost:8000
+    timeout:
+      connect-ms: 5000
+      read-ms: 60000   # CLIP model can take 5-10s on cold start

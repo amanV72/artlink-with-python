@@ -1,6 +1,5 @@
 package com.artlink.user.controllers;
 
-
 import com.artlink.user.dto.*;
 import com.artlink.user.services.UserService;
 import lombok.RequiredArgsConstructor;
@@ -32,7 +31,6 @@ public class UserController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(@PathVariable String id) {
-
         return userService.fetchUserById(id)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
@@ -40,21 +38,19 @@ public class UserController {
 
     @GetMapping("/username/{username}")
     public ResponseEntity<UserResponse> getUserByUsername(@PathVariable String username) {
-
         return userService.fetchUserByUsername(username)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @PostMapping("/batch")
-    public ResponseEntity<List<BatchUserResponse>> getUsersBatch(@RequestBody BatchUserRequest request){
+    public ResponseEntity<List<BatchUserResponse>> getUsersBatch(@RequestBody BatchUserRequest request) {
         return ResponseEntity.ok(userService.getUsersInBatch(request));
     }
-
 
     @PutMapping("/{id}")
     public ResponseEntity<UserResponse> updateUser(@PathVariable String id, @RequestBody UpdateUserRequest user) {
         UserResponse response = userService.updateUser(id, user);
-        return  ResponseEntity.ok(response) ;
+        return ResponseEntity.ok(response);
     }
 }

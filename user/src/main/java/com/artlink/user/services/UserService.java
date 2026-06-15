@@ -28,9 +28,15 @@ public class UserService {
     private final ArtCategoryRepo artCategoryRepo;
     private final StreamBridge streamBridge;
 
+    /** Package-visible so FollowService can reuse the same mapping. */
+    UserResponse mapToUserResponsePublic(User user) {
+        return mapToUserResponse(user);
+    }
+
     private UserResponse mapToUserResponse(User user) {
         UserResponse response = new UserResponse();
         response.setId(user.getId());
+        response.setKeycloakId(user.getKeycloakId());
         response.setUsername(user.getUsername());
         response.setFullName(user.getFullName());
         response.setBio(user.getBio());
@@ -140,7 +146,8 @@ public class UserService {
                     return existingUser;
                 }).orElseThrow();
 
-        ArtCategory category= artCategoryRepo.findById(userRequest.getCategoryId()).orElseThrow(() -> new RuntimeException("Category not found"));
+        ArtCategory category = user.getArtCategory();
+        String categoryName = category != null ? category.getName() : "Uncategorized";
 
         streamBridge.send("userAdded-out-0",new UserResponseEvent(
                 user.getKeycloakId(),
@@ -148,7 +155,7 @@ public class UserService {
                 user.getFullName(),
                 user.getBio(),
                 user.getProfilePicture(),
-                category.getName(),
+                categoryName,
                 userRequest.getSkillsList(),
                 user.getIsVerified(),
                 user.getFollowersCount(),

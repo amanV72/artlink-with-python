@@ -36,6 +36,12 @@ public class Post {
 
     private long commentCount;
 
+    /**
+     * AI pipeline lifecycle status.
+     * Values: DRAFT | PENDING_AI_REVIEW | PUBLISHED | NEEDS_REVIEW | BLOCKED | DELETED
+     */
+    private String status = "DRAFT";
+
     @CreatedDate
     @Indexed
     private Instant createdAt;

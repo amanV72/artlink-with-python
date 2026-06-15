@@ -61,7 +61,7 @@ public class GatewayConfig {
                         .uri("lb://MEDIA-SERVICE")
                 )
                 .route("user-service", r -> r
-                        .path("/api/users/**")
+                        .path("/api/users/**", "/api/categories/**", "/api/admin/categories/**")
                         .filters(f -> f.circuitBreaker(config -> config
                                 .setName("ecomBreaker")
                                 .setFallbackUri("forward:/fallback/user")
