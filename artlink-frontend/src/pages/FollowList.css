@@ -1,0 +1,102 @@
+.follow-list-page {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 0 60px;
+}
+
+/* Header */
+.follow-list-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border-subtle);
+  position: sticky;
+  top: 0;
+  background: var(--bg-primary);
+  z-index: 10;
+  backdrop-filter: blur(12px);
+}
+.follow-list-back {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--t-fast);
+  flex-shrink: 0;
+}
+.follow-list-back:hover { color: var(--text-primary); }
+.follow-list-title {
+  flex: 1;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+.follow-list-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 2px 10px;
+}
+
+/* List body */
+.follow-list-body {
+  padding: 8px 0;
+}
+
+/* User row */
+.follow-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  gap: 12px;
+  transition: background var(--t-fast);
+}
+.follow-list-row:hover { background: var(--bg-hover); }
+
+.follow-list-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  flex: 1;
+  min-width: 0;
+}
+.follow-list-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--border-card);
+  flex-shrink: 0;
+}
+.follow-list-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.follow-list-name {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.follow-list-meta {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.follow-list-cat {
+  font-size: 0.72rem;
+  color: var(--text-accent);
+  font-weight: 500;
+}

@@ -1,0 +1,36 @@
+/* ── App shell ───────────────────────────────────────────── */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  margin-left: var(--sidebar-width);
+  /* No min-height:100vh needed — content fills naturally */
+}
+
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  /* NO padding-top here — header is sticky (in-flow) so it already pushes content down */
+}
+
+.content-area {
+  flex: 1;
+  min-width: 0;
+  /* overflow:clip prevents horizontal overflow without breaking position:sticky */
+  overflow: clip;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app-main {
+    margin-left: 0;
+    padding-bottom: var(--nav-height-mobile);
+  }
+}

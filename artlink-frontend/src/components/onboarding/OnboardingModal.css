@@ -1,0 +1,305 @@
+/* ── Backdrop ───────────────────────────────────────────── */
+.ob-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(8, 8, 14, 0.82);
+  backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ── Modal ──────────────────────────────────────────────── */
+.ob-modal {
+  width: 100%;
+  max-width: 640px;
+  max-height: 90vh;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  border-radius: 20px;
+  box-shadow:
+    0 0 0 1px rgba(124, 58, 237, 0.15),
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    0 0 80px rgba(124, 58, 237, 0.12);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Progress bar */
+.ob-progress {
+  height: 3px;
+  background: var(--border-subtle);
+  flex-shrink: 0;
+}
+.ob-progress-fill {
+  height: 100%;
+  background: var(--accent-gradient);
+  border-radius: var(--radius-full);
+}
+
+/* Logo strip */
+.ob-logo-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+/* Step wrapper */
+.ob-step {
+  display: flex;
+  flex-direction: column;
+  padding: 28px 28px 24px;
+  overflow-y: auto;
+  max-height: calc(90vh - 80px);
+}
+
+/* Step header */
+.ob-step-header {
+  margin-bottom: 24px;
+}
+.ob-step-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(124, 58, 237, 0.15);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: var(--radius-full);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.ob-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 6px;
+  line-height: 1.2;
+}
+.ob-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+/* ── Category grid ──────────────────────────────────────── */
+.ob-cats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.ob-cat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 12px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--t-base) var(--ease-out);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.ob-cat-card:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(124, 58, 237, 0.06);
+  color: var(--text-primary);
+  transform: translateY(-2px);
+}
+.ob-cat-card--selected {
+  border-color: var(--accent-mid) !important;
+  background: rgba(124, 58, 237, 0.12) !important;
+  color: var(--text-primary) !important;
+  box-shadow: 0 0 0 1px rgba(124, 58, 237, 0.25), 0 4px 16px rgba(124, 58, 237, 0.2);
+}
+.ob-cat-icon {
+  font-size: 1.8rem;
+  line-height: 1;
+}
+.ob-cat-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+.ob-cat-check {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 0.72rem;
+  color: var(--accent-mid);
+  font-weight: 700;
+}
+
+/* Skeleton loading */
+.ob-cats-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.ob-cat-skeleton {
+  height: 90px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-elevated);
+  animation: obPulse 1.4s ease-in-out infinite;
+}
+@keyframes obPulse {
+  0%, 100% { opacity: 0.5; }
+  50%       { opacity: 1; }
+}
+
+/* ── Form ───────────────────────────────────────────────── */
+.ob-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ob-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+}
+.ob-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.ob-label-hint {
+  font-weight: 400;
+  text-transform: none;
+  color: var(--text-muted);
+  letter-spacing: 0;
+}
+
+/* Locked category row */
+.ob-field-locked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+.ob-change-cat {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--text-accent);
+  font-weight: 600;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--t-fast);
+}
+.ob-change-cat:hover { color: var(--accent-mid); }
+
+/* Textarea */
+.ob-textarea {
+  resize: vertical;
+  min-height: 80px;
+  line-height: 1.5;
+}
+.ob-char-count {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+  margin-top: 2px;
+}
+
+/* Skills preview */
+.ob-skills-preview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+.ob-skill-chip {
+  padding: 3px 10px;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  color: var(--text-accent);
+  font-weight: 500;
+}
+
+/* Footer / actions */
+.ob-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.ob-footer--row {
+  gap: 10px;
+  justify-content: space-between;
+}
+.ob-next-btn,
+.ob-save-btn {
+  min-width: 160px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.9rem;
+}
+.ob-back-btn {
+  min-width: 80px;
+  height: 44px;
+}
+
+/* Error */
+.ob-error {
+  padding: 10px 14px;
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-radius: var(--radius-md);
+  font-size: 0.83rem;
+  color: #f87171;
+}
+
+/* Spinner */
+.ob-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: obSpin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+@keyframes obSpin { to { transform: rotate(360deg); } }
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .ob-step { padding: 20px 16px 18px; }
+  .ob-title { font-size: 1.3rem; }
+  .ob-cats-grid { grid-template-columns: repeat(2, 1fr); }
+}

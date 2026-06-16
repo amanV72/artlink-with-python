@@ -5,5 +5,5 @@ import org.springframework.data.elasticsearch.repository.ElasticsearchRepository
 import org.springframework.stereotype.Repository;
 
 @Repository
-public interface UserSearchRepo extends ElasticsearchRepository<UserDocument,Long> {
+public interface UserSearchRepo extends ElasticsearchRepository<UserDocument, String> {
 }

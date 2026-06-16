@@ -28,11 +28,12 @@ public class FollowService {
     @Transactional
     public void follow(Long followerId, Long followingId) {
         if (followerId.equals(followingId)) {
-            throw new IllegalArgumentException("You cannot follow yourself.");
+            return; // silently ignore self-follow
         }
 
+        // Idempotent — skip if already following
         if (followRepo.existsByFollowerIdAndFollowingId(followerId, followingId)) {
-            throw new IllegalStateException("You are already following this user.");
+            return;
         }
 
         User followerUser = userRepo.findById(followerId)
@@ -60,20 +61,20 @@ public class FollowService {
      */
     @Transactional
     public void unfollow(Long followerId, Long followingId) {
-        Follow follow = followRepo.findByFollowerIdAndFollowingId(followerId, followingId)
-                .orElseThrow(() -> new IllegalStateException("You are not following this user."));
+        // Idempotent — silently succeed if not following
+        followRepo.findByFollowerIdAndFollowingId(followerId, followingId)
+                .ifPresent(follow -> {
+                    followRepo.delete(follow);
 
-        followRepo.delete(follow);
-
-        User followerUser = userRepo.findById(followerId)
-                .orElseThrow(() -> new RuntimeException("Follower user not found"));
-        User followingUser = userRepo.findById(followingId)
-                .orElseThrow(() -> new RuntimeException("Following user not found"));
-
-        followerUser.setFollowingCount(Math.max(0, followerUser.getFollowingCount() - 1));
-        followingUser.setFollowersCount(Math.max(0, followingUser.getFollowersCount() - 1));
-        userRepo.save(followerUser);
-        userRepo.save(followingUser);
+                    userRepo.findById(followerId).ifPresent(followerUser -> {
+                        followerUser.setFollowingCount(Math.max(0, followerUser.getFollowingCount() - 1));
+                        userRepo.save(followerUser);
+                    });
+                    userRepo.findById(followingId).ifPresent(followingUser -> {
+                        followingUser.setFollowersCount(Math.max(0, followingUser.getFollowersCount() - 1));
+                        userRepo.save(followingUser);
+                    });
+                });
     }
 
     /**

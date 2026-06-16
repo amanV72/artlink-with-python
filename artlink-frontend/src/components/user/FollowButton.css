@@ -1,0 +1,57 @@
+.follow-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 18px;
+  border-radius: var(--radius-full);
+  font-size: 0.84rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: all var(--t-fast) var(--ease-out);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.follow-btn:disabled { opacity: 0.6; cursor: default; }
+
+/* Unfollow state — ghost outline */
+.follow-btn--following {
+  background: transparent;
+  border: 1.5px solid var(--border-medium);
+  color: var(--text-secondary);
+}
+.follow-btn--following:hover:not(:disabled) {
+  border-color: #EF4444;
+  color: #EF4444;
+  background: rgba(239, 68, 68, 0.06);
+}
+.follow-btn--following:hover .follow-btn-check { display: none; }
+.follow-btn--following:hover::before { content: '✕ '; }
+
+/* Follow state — accent gradient */
+.follow-btn--follow {
+  background: var(--accent-gradient);
+  color: #fff;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.35);
+}
+.follow-btn--follow:hover:not(:disabled) {
+  box-shadow: 0 4px 18px rgba(124, 58, 237, 0.5);
+  transform: translateY(-1px);
+}
+
+.follow-btn-check { font-size: 0.8rem; }
+
+/* Loading spinner */
+.follow-btn-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: follow-spin 0.7s linear infinite;
+}
+@keyframes follow-spin {
+  to { transform: rotate(360deg); }
+}

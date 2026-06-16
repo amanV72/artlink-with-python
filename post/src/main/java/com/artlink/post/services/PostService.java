@@ -5,6 +5,7 @@ import com.artlink.post.ai.dto.EmbeddingResult;
 import com.artlink.post.ai.dto.ModerationResult;
 import com.artlink.post.ai.dto.RecommendationResponse;
 import com.artlink.post.ai.dto.TaggingResult;
+import com.artlink.post.dto.events.PostPublishedEvent;
 import com.artlink.post.dtos.MediaDto;
 import com.artlink.post.dtos.PostRequestDto;
 import com.artlink.post.dtos.PostResponseDto;
@@ -16,11 +17,13 @@ import com.artlink.post.repo.PostAiMetadataRepo;
 import com.artlink.post.repo.PostRepo;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.cloud.stream.function.StreamBridge;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.Comparator;
 
 @Slf4j
 @Service
@@ -30,6 +33,7 @@ public class PostService {
     private final PostRepo postRepo;
     private final PostAiMetadataRepo aiMetadataRepo;
     private final AiServiceClient aiServiceClient;
+    private final StreamBridge streamBridge;
 
     // ─────────────────────────── MAPPERS ───────────────────────────────────────
 
@@ -216,6 +220,27 @@ public class PostService {
         Post published = postRepo.save(saved);
         log.info("[PostService] Post PUBLISHED | postId={} vectorId={}", published.getId(), vectorId);
 
+        // ── 9. Emit Kafka event to search-service ────────────────────────────
+        try {
+            Media firstMedia = (published.getMedia() != null && !published.getMedia().isEmpty())
+                    ? published.getMedia().get(0) : null;
+            PostPublishedEvent event = new PostPublishedEvent(
+                    published.getId(),
+                    published.getUserId(),
+                    published.getCaption(),
+                    published.getTags(),
+                    firstMedia != null ? firstMedia.getUrl() : null,
+                    firstMedia != null ? firstMedia.getType() : null,
+                    published.getLikeCount(),
+                    published.getCommentCount(),
+                    published.getCreatedAt()
+            );
+            streamBridge.send("postPublished-out-0", event);
+            log.info("[PostService] Kafka event sent for postId={}", published.getId());
+        } catch (Exception e) {
+            log.warn("[PostService] Failed to send Kafka event for postId={}: {}", published.getId(), e.getMessage());
+        }
+
         return mapToPostResponse(published);
     }
 
@@ -227,16 +252,19 @@ public class PostService {
 
     public List<PostResponseDto> getPostByUserId(String userId) {
         return postRepo.findByUserIdOrderByCreatedAtDesc(userId)
-                .orElseThrow()
+                .orElse(List.of())
                 .stream()
+                .filter(p -> "PUBLISHED".equals(p.getStatus()))
                 .map(this::mapToPostResponse)
                 .toList();
     }
 
     public List<PostResponseDto> getPostsByTag(String tag) {
-        return postRepo.findByTagsOrderByCreatedAtDesc(tag)
-                .orElseThrow()
+        if (tag == null || tag.isBlank()) return List.of();
+        // Case-insensitive partial match — "digital" finds "digital art", "Digital", etc.
+        return postRepo.findByTagsContainingIgnoreCaseAndPublished(tag)
                 .stream()
+                .sorted(Comparator.comparing(Post::getCreatedAt).reversed())
                 .map(this::mapToPostResponse)
                 .toList();
     }

@@ -9,6 +9,15 @@ spring:
     username: ${MONGO_USER}
     password: ${MONGO_PASS}
     authentication-database: admin
+  cloud:
+    stream:
+      bindings:
+        postPublished-out-0:
+          destination: post-published
+          content-type: application/json
+      kafka:
+        binder:
+          brokers: localhost:9092
 
 eureka:
   client:

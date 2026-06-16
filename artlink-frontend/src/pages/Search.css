@@ -1,0 +1,112 @@
+.search-page { max-width: 680px; margin: 0 auto; padding: 24px 16px; }
+
+.search-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.search-title { margin: 0; font-size: 1.3rem; }
+
+.search-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+.search-input-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-form-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search-input { padding-left: 38px !important; }
+
+.search-results-meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+.search-results-meta strong { color: var(--text-primary); }
+
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* User card */
+.search-user-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  transition: border-color var(--t-fast);
+}
+.search-user-card:hover { border-color: var(--border-medium); }
+
+.search-user-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.search-user-avatar-wrap { position: relative; flex-shrink: 0; }
+.search-verified-badge {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--accent-mid);
+  color: white;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  border: 2px solid var(--bg-card);
+}
+
+.search-user-info { flex: 1; min-width: 0; }
+.search-user-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-user-fullname { font-weight: 400; color: var(--text-secondary); font-size: 0.85rem; }
+.search-user-category { font-size: 0.76rem; color: var(--text-accent); margin-top: 2px; }
+.search-user-bio {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.search-user-skills { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+
+.search-user-stats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.search-stat { display: flex; flex-direction: column; align-items: flex-end; }
+.search-stat-num { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+.search-stat-label { font-size: 0.68rem; color: var(--text-muted); }

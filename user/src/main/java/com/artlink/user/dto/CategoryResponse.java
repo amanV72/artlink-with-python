@@ -3,7 +3,6 @@ package com.artlink.user.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
@@ -11,5 +10,14 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class CategoryResponse {
-   private List<String> category;
+
+    @Data
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class CategoryItem {
+        private Long id;
+        private String name;
+    }
+
+    private List<CategoryItem> category;
 }

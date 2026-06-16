@@ -2,6 +2,8 @@ package com.artlink.user.controllers;
 
 import com.artlink.user.dto.FollowStatusResponse;
 import com.artlink.user.dto.UserResponse;
+import com.artlink.user.models.User;
+import com.artlink.user.repositories.UserRepo;
 import com.artlink.user.services.FollowService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -17,16 +19,38 @@ import java.util.List;
 public class FollowController {
 
     private final FollowService followService;
+    private final UserRepo userRepo;
+
+    /**
+     * Resolve the numeric DB user id from the Keycloak UUID sent in X-User-ID header.
+     * The axios interceptor always sends keycloakId (UUID string) as X-User-ID.
+     */
+    private Long resolveCallerId(String keycloakId) {
+        if (keycloakId == null || keycloakId.isBlank()) {
+            throw new IllegalArgumentException("X-User-ID header is missing or empty.");
+        }
+        // Try parsing as numeric first (for direct API calls with numeric id)
+        try {
+            return Long.parseLong(keycloakId);
+        } catch (NumberFormatException ignored) {
+            // It's a Keycloak UUID — look up the DB user
+        }
+        return userRepo.findByKeycloakId(keycloakId)
+                .map(User::getId)
+                .orElseThrow(() -> new RuntimeException("User not found for keycloakId: " + keycloakId));
+    }
 
     /**
      * Follow another user.
      * POST /api/users/{targetId}/follow
-     * Header: X-User-ID = caller's DB user ID
+     * Header: X-User-ID = caller's keycloak UUID (resolved to DB id internally)
      */
     @PostMapping("/{targetId}/follow")
     public ResponseEntity<FollowStatusResponse> follow(
-            @RequestHeader("X-User-ID") Long callerId,
+            @RequestHeader("X-User-ID") String callerKeycloakId,
             @PathVariable Long targetId) {
+        Long callerId = resolveCallerId(callerKeycloakId);
+        log.info("[FollowController] follow | caller={} target={}", callerId, targetId);
         followService.follow(callerId, targetId);
         return ResponseEntity.ok(new FollowStatusResponse(true, "Followed successfully."));
     }
@@ -37,8 +61,10 @@ public class FollowController {
      */
     @DeleteMapping("/{targetId}/follow")
     public ResponseEntity<FollowStatusResponse> unfollow(
-            @RequestHeader("X-User-ID") Long callerId,
+            @RequestHeader("X-User-ID") String callerKeycloakId,
             @PathVariable Long targetId) {
+        Long callerId = resolveCallerId(callerKeycloakId);
+        log.info("[FollowController] unfollow | caller={} target={}", callerId, targetId);
         followService.unfollow(callerId, targetId);
         return ResponseEntity.ok(new FollowStatusResponse(false, "Unfollowed successfully."));
     }
@@ -49,8 +75,9 @@ public class FollowController {
      */
     @GetMapping("/{targetId}/follow/status")
     public ResponseEntity<FollowStatusResponse> followStatus(
-            @RequestHeader("X-User-ID") Long callerId,
+            @RequestHeader("X-User-ID") String callerKeycloakId,
             @PathVariable Long targetId) {
+        Long callerId = resolveCallerId(callerKeycloakId);
         boolean following = followService.isFollowing(callerId, targetId);
         return ResponseEntity.ok(new FollowStatusResponse(following, following ? "Following" : "Not following"));
     }

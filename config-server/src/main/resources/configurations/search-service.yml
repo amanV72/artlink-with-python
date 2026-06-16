@@ -6,11 +6,14 @@ spring:
     uris: http://localhost:9200
   cloud:
     function:
-      definition: userAdded
+      definition: userAdded;postPublished
     stream:
       bindings:
         userAdded-in-0:
           destination: user-added
+          content-type: application/json
+        postPublished-in-0:
+          destination: post-published
           content-type: application/json
       kafka:
         binder:

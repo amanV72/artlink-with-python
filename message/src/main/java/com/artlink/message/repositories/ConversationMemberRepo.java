@@ -9,11 +9,8 @@ import java.util.List;
 @Repository
 public interface ConversationMemberRepo extends JpaRepository<ConversationMember,Long> {
     List<ConversationMember> findByUserIdOrderByJoinedAtDesc(String userId);
-    boolean existsByConversationIdAndUserId(
-            Long conversationId,
-            String userId
-    );
+    boolean existsByConversationIdAndUserId(Long conversationId, String userId);
     List<ConversationMember> findByConversationIdIn(List<Long> conversationIds);
     List<ConversationMember> findByConversationId(Long conversationIds);
-
+    long countByConversationId(Long conversationId);
 }

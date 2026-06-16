@@ -1,0 +1,256 @@
+.app-header {
+  /* sticky, not fixed — stays in flow so app-body needs no padding-top */
+  position: sticky;
+  top: 0;
+  /* no left/right needed — app-main already starts after the sidebar */
+  width: 100%;
+  height: var(--header-height);
+  background: rgba(8, 8, 14, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-card);
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  gap: 14px;
+  /* Shrink to stay on top during scroll */
+  flex-shrink: 0;
+}
+
+/* ── Search bar — fills ALL available space ──────────────── */
+.header-search {
+  flex: 1;
+  min-width: 0;
+  position: relative;           /* dropdown anchors to this */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-card);
+  border-radius: var(--radius-full);
+  padding: 0 14px;
+  height: 38px;
+  transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+.header-search--focused,
+.header-search:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+.header-search-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.header-search-input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  font-family: inherit;
+}
+.header-search-input::placeholder { color: var(--text-muted); }
+
+/* Spinner inside search */
+.header-search-spinner {
+  width: 13px; height: 13px;
+  border: 2px solid var(--border-card);
+  border-top-color: var(--accent-mid);
+  border-radius: 50%;
+  animation: hsSpin 0.7s linear infinite;
+  display: block;
+}
+@keyframes hsSpin { to { transform: rotate(360deg); } }
+
+/* Clear ×  button */
+.header-search-clear {
+  background: none; border: none;
+  color: var(--text-muted);
+  font-size: 1rem; cursor: pointer;
+  line-height: 1; padding: 0 2px;
+  flex-shrink: 0;
+  transition: color var(--t-fast);
+}
+.header-search-clear:hover { color: var(--text-primary); }
+
+/* ── Autocomplete dropdown ───────────────────────────────── */
+.header-search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0; right: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+  overflow: hidden;
+  z-index: 9999;
+  animation: hsDropIn 0.15s ease;
+}
+@keyframes hsDropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header-search-empty {
+  padding: 14px 16px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.header-search-result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 14px;
+  background: none; border: none;
+  cursor: pointer; text-align: left;
+  font-family: inherit;
+  transition: background var(--t-fast);
+}
+.header-search-result:hover,
+.header-search-result--active { background: var(--bg-hover); }
+
+/* Avatar inside result */
+.header-search-avatar {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px; height: 32px;
+}
+.header-search-avatar img { border-radius: 50%; width: 100%; height: 100%; object-fit: cover; }
+.header-search-initials {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: var(--accent-gradient);
+  color: white;
+  font-size: 0.78rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+}
+.header-search-verified {
+  position: absolute; bottom: -1px; right: -1px;
+  background: var(--accent-mid); color: white;
+  border-radius: 50%;
+  width: 12px; height: 12px;
+  font-size: 0.5rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  border: 1.5px solid var(--bg-secondary);
+}
+
+.header-search-info {
+  flex: 1; min-width: 0;
+  display: flex; flex-direction: column; gap: 1px;
+}
+.header-search-name {
+  font-size: 0.83rem; font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.header-search-cat {
+  font-size: 0.71rem; color: var(--text-accent);
+}
+
+.header-search-followers {
+  font-size: 0.7rem; color: var(--text-muted);
+  white-space: nowrap; flex-shrink: 0;
+}
+
+.header-search-see-all {
+  display: flex; align-items: center; gap: 7px;
+  width: 100%; padding: 10px 14px;
+  background: none; border: none;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem; font-weight: 500;
+  color: var(--text-accent);
+  cursor: pointer; font-family: inherit;
+  transition: background var(--t-fast);
+}
+.header-search-see-all:hover { background: var(--bg-hover); }
+.header-search-see-all strong { font-weight: 700; }
+
+
+/* ── Right action group — consistent 8px gaps ────────────── */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  /* divider line on left so actions feel grouped */
+  padding-left: 8px;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.header-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  background: var(--bg-elevated);
+  border: 1.5px solid var(--border-card);
+  transition: all var(--t-fast);
+  position: relative;
+  cursor: pointer;
+}
+.header-icon-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--border-medium);
+  background: var(--bg-hover);
+}
+.header-icon-btn--active { color: var(--accent-mid); }
+
+.header-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #EF4444;
+  border: 1.5px solid var(--bg-primary);
+}
+
+.header-avatar-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  background: var(--accent-gradient);
+  padding: 2px;
+  border: none;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast);
+  flex-shrink: 0;
+}
+.header-avatar-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.35);
+}
+.header-avatar-btn img,
+.header-avatar-btn > div {
+  border-radius: var(--radius-full);
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── Mobile ──────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app-header {
+    /* on mobile the sidebar is hidden, header spans full width naturally */
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .header-actions {
+    padding-left: 6px;
+    gap: 6px;
+  }
+}

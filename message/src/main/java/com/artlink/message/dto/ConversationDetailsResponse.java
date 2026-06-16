@@ -1,6 +1,5 @@
 package com.artlink.message.dto;
 
-import com.artlink.message.models.ConversationMember;
 import com.artlink.message.models.ConversationType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -15,10 +14,17 @@ import java.util.List;
 @NoArgsConstructor
 public class ConversationDetailsResponse {
     private Long id;
-
     private ConversationType type;
-
     private String name;
+    private List<MemberInfo> members;
 
-    private List<String> members;
+    @Data
+    @Builder
+    @AllArgsConstructor
+    @NoArgsConstructor
+    public static class MemberInfo {
+        private String keycloakId;
+        private String fullName;
+        private String profilePicture;
+    }
 }

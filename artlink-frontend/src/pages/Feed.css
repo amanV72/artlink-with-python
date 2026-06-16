@@ -1,0 +1,14 @@
+.feed-layout {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+  width: 100%;
+}
+
+.feed-main {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .feed-layout { padding: 16px 12px 32px; }
+}

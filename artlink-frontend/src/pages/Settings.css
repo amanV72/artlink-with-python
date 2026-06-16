@@ -1,0 +1,38 @@
+.settings-page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  width: 100%;
+}
+
+.settings-card {
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-card);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.settings-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.settings-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.settings-row {
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 500px) {
+  .settings-row { flex-direction: column; }
+}

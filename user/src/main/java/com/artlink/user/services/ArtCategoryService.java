@@ -28,8 +28,10 @@ public class ArtCategoryService {
     }
 
     public CategoryResponse getAllCategories() {
-        List<String> allCategories= artCategoryRepo.findAll().stream().map(ArtCategory::getName).toList();
-        CategoryResponse response= new CategoryResponse();
+        List<CategoryResponse.CategoryItem> allCategories = artCategoryRepo.findAll().stream()
+                .map(cat -> new CategoryResponse.CategoryItem(cat.getId(), cat.getName()))
+                .toList();
+        CategoryResponse response = new CategoryResponse();
         response.setCategory(allCategories);
         return response;
     }

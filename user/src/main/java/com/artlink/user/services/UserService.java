@@ -134,7 +134,10 @@ public class UserService {
 
     public Optional<UserResponse> fetchUserByUsername(String username) {
         return userRepo.findByUsername(username).map(this::mapToUserResponse);
+    }
 
+    public Optional<UserResponse> fetchUserByKeycloakId(String keycloakId) {
+        return userRepo.findByKeycloakId(keycloakId).map(this::mapToUserResponse);
     }
 
     @Transactional
@@ -149,18 +152,21 @@ public class UserService {
         ArtCategory category = user.getArtCategory();
         String categoryName = category != null ? category.getName() : "Uncategorized";
 
-        streamBridge.send("userAdded-out-0",new UserResponseEvent(
+        List<String> skillNames = user.getSkillsList() == null ? List.of() :
+                user.getSkillsList().stream().map(Skills::getSkillName).toList();
+
+        streamBridge.send("userAdded-out-0", new UserResponseEvent(
                 user.getKeycloakId(),
                 user.getUsername(),
                 user.getFullName(),
                 user.getBio(),
                 user.getProfilePicture(),
                 categoryName,
-                userRequest.getSkillsList(),
+                skillNames,
                 user.getIsVerified(),
                 user.getFollowersCount(),
                 user.getPostsCount()
-            ));
+        ));
 
         return mapToUserResponse(user);
     }
